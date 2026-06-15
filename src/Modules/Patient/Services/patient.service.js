@@ -10,7 +10,7 @@ export const createPatient = async (req,res) => {
                 age
             },
         });
-        res.status(201).json(patient);
+        res.status(201).json({message:"Patient Created Successfully",patient});
     } catch(error){
         res.status(500).json({message:error.message});
     }
@@ -19,19 +19,53 @@ export const createPatient = async (req,res) => {
 export const getAllPatients = async (req,res) => {
     try {
         const patients = await prisma.patient.findMany()
-        return res.status(200).json(patients)
+        return res.status(200).json({message:"Patients Retrieved Successfully",patients})
     } catch (error) {
         res.status(500).json({message:error.message})
     }
-}
+};
 
 
 export const getPatientByID = async (req,res) => {
     try {
         const {id} = req.params;
         const patient = await prisma.patient.findUnique({where:{id}})
-        return res.status(200).json(patient)
+        return res.status(200).json({message:"Patient Retrieved Successfully",patient})
     } catch (error) {
         res.status(500).json({message:error.message})
     }
+};
+
+
+export const updatePatient = async (req,res) => {
+    try {
+        const {id} = req.params;
+        const {name , phone , age } = req.body;
+
+        const patient = await prisma.patient.update({
+            where:{id},
+            data:{
+                name,
+                phone,
+                age
+            }
+        });
+
+        return res.status(200).json({message:"Patient Updated Successfully",patient})
+    } catch (error) {
+        res.status(500).json({message:error.message})
+    }
+};
+
+export const deletePatient = async (req,res) => {
+
+    try {
+        const {id} = req.params
+        
+        const patient = await prisma.patient.delete({where:{id}})
+        return res.status(200).json({message:"Patient Deleted Successfully"})
+    } catch (error) {
+        return res.status(500).json({message:error.message})
+    }
 }
+
