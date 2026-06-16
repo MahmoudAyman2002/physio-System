@@ -4,7 +4,7 @@ const patientController = Router();
 
 patientController.post("/", patientService.createPatient);
 patientController.get("/",patientService.getAllPatients);
-patientController.get("/:id",patientService.getPatientByID)
+patientController.get("/:id",patientService.getPatientById)
 patientController.patch("/:id",patientService.updatePatient)
 patientController.delete("/:id",patientService.deletePatient)
 export  {patientController};

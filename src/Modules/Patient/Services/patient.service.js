@@ -10,7 +10,7 @@ export const createPatient = async (req,res) => {
                 age
             },
         });
-        res.status(201).json({message:"Patient Created Successfully",patient});
+        return res.status(201).json({message:"Patient Created Successfully",patient});
     } catch(error){
         res.status(500).json({message:error.message});
     }
@@ -26,7 +26,7 @@ export const getAllPatients = async (req,res) => {
 };
 
 
-export const getPatientByID = async (req,res) => {
+export const getPatientById = async (req,res) => {
     try {
         const {id} = req.params;
         const patient = await prisma.patient.findUnique({where:{id}})
@@ -61,11 +61,11 @@ export const deletePatient = async (req,res) => {
 
     try {
         const {id} = req.params
-        
+
         const patient = await prisma.patient.delete({where:{id}})
         return res.status(200).json({message:"Patient Deleted Successfully"})
     } catch (error) {
         return res.status(500).json({message:error.message})
     }
-}
+};
 
