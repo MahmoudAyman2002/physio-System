@@ -18,7 +18,7 @@ export const createPatient = async (req,res) => {
 
 export const getAllPatients = async (req,res) => {
     try {
-        const patients = await prisma.patient.findMany()
+        const patients = await prisma.patient.findMany();
         return res.status(200).json({message:"Patients Retrieved Successfully",patients})
     } catch (error) {
         res.status(500).json({message:error.message})
@@ -48,7 +48,7 @@ export const updatePatient = async (req,res) => {
                 name,
                 phone,
                 age
-            }
+            },
         });
 
         return res.status(200).json({message:"Patient Updated Successfully",patient})
